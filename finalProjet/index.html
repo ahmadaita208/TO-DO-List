@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@200;300;400;500;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="./main.css">
+    <title>مدير المهام الذكي</title>
+</head>
+
+<body class="bg-slate-100 min-h-screen p-8">
+
+    <div class="max-w-6xl mx-auto">
+        <h1 class="text-4xl font-bold text-center text-indigo-700 mb-10">مدير المهام الذكي</h1>
+
+        <div
+            class="bg-white p-6 rounded-2xl shadow-lg mb-10 flex flex-wrap gap-4 items-center justify-between border border-gray-100">
+            <input type="text" id="taskInput" placeholder="ما هي المهمة القادمة؟"
+                class="flex-1 min-w-[200px] p-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all">
+
+            <select id="prioritySelect"
+                class="p-3 border border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="low">أولوية منخفضة</option>
+                <option value="medium">أولوية متوسطة</option>
+                <option value="high">أولوية عالية</option>
+            </select>
+
+            <button onclick="addTask()"
+                class="bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-3 rounded-xl font-bold transition-all transform active:scale-95 shadow-md">
+                إضافة مهمة
+            </button>
+
+            <button onclick="clearAll()"
+                class="bg-red-500 hover:bg-red-600 text-white px-8 py-3 rounded-xl font-bold transition-all transform active:scale-95 shadow-md">
+                حذف الكل
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+            <div
+                class="bg-white rounded-3xl shadow-sm border-t-8 border-blue-400 min-h-[500px] flex flex-col overflow-hidden">
+                <div class="p-5 border-b border-gray-50 bg-blue-50/30">
+                    <h2 class="text-xl font-bold text-gray-700 text-center">المهام (To Do)</h2>
+                </div>
+                <div id="todoList" class="p-4 flex-1 space-y-3">
+                </div>
+            </div>
+
+            <div
+                class="bg-white rounded-3xl shadow-sm border-t-8 border-yellow-400 min-h-[500px] flex flex-col overflow-hidden">
+                <div class="p-5 border-b border-gray-50 bg-yellow-50/30">
+                    <h2 class="text-xl font-bold text-gray-700 text-center">قيد العمل (Doing)</h2>
+                </div>
+                <div id="doingList" class="p-4 flex-1 space-y-3">
+                </div>
+            </div>
+
+            <div
+                class="bg-white rounded-3xl shadow-sm border-t-8 border-green-400 min-h-[500px] flex flex-col overflow-hidden">
+                <div class="p-5 border-b border-gray-50 bg-green-50/30">
+                    <h2 class="text-xl font-bold text-gray-700 text-center">منتهية (Done)</h2>
+                </div>
+                <div id="doneList" class="p-4 flex-1 space-y-3">
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="./app.js"></script>
+</body>
+
+</html>
